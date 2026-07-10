@@ -1,0 +1,19 @@
+import { Router } from 'express'
+import {
+  login,
+  logout,
+  me,
+  refresh,
+  register,
+} from '../controllers/authController.js'
+import { authenticate } from '../middleware/authenticate.js'
+
+const router = Router()
+
+router.post('/register', register)
+router.post('/login', login)
+router.post('/refresh', refresh)
+router.get('/me', authenticate, me)
+router.post('/logout', logout)
+
+export default router
